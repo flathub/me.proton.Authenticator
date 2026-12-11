@@ -83,6 +83,9 @@ modules:
       - type: patch
         path: metainfo-screenshots.patch
 
+      - type: patch
+        path: import-filter-name.patch
+
       - type: file
         path: tools/strip-private-registry-lockfile.py
 

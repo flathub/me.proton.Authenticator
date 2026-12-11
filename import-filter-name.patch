@@ -1,0 +1,13 @@
+diff --git a/applications/authenticator/src/store/backup.ts b/applications/authenticator/src/store/backup.ts
+index 519843d7285..9ecba8c0a6a 100644
+--- a/applications/authenticator/src/store/backup.ts
++++ b/applications/authenticator/src/store/backup.ts
+@@ -103,7 +103,7 @@ export const importBackup = createAppAsyncThunk(
+             const result =
+                 path ??
+                 (await open({
+-                    filters: [{ name: '', extensions: config.extensions }],
++                    filters: [{ name: 'Import', extensions: config.extensions }],
+                     multiple: config.multiple,
+                 }));
+ 
