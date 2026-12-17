@@ -46,8 +46,7 @@ modules:
         yarn workspaces focus proton-authenticator
         yarn workspace proton-authenticator build:web
       # tauri-build embeds applications/authenticator/dist into the binary
-      - cargo build --release --features tauri/custom-protocol --manifest-path
-        applications/authenticator/src-tauri/Cargo.toml
+      - cargo build --release --features tauri/custom-protocol --manifest-path applications/authenticator/src-tauri/Cargo.toml
       - install -Dm755 applications/authenticator/src-tauri/target/release/proton-authenticator
         -t /app/bin
       - |
@@ -66,15 +65,16 @@ modules:
     sources:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
-        commit: 166034d71798486babaecd180cca09da0457ceb3
+        tag: proton-authenticator@1.1.7
+        commit: d758a34e475642d63dfc79fb58d8d738c483f670
         x-checker-data:
           type: json
           url: https://proton.me/download/authenticator/linux/version.json
           is-main-source: true
           version-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].Version
           timestamp-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].ReleaseDate
-          tag-query: '"proton-authenticator@" + (.Releases | map(select(.CategoryName ==
-            "Stable")) | .[0].Version)'
+          tag-query: '"proton-authenticator@" + (.Releases | map(select(.CategoryName
+            == "Stable")) | .[0].Version)'
 
       - node-sources.json
 
