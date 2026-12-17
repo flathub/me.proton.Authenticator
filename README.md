@@ -15,11 +15,13 @@ Built from source from [ProtonMail/WebClients](https://github.com/ProtonMail/Web
 
 ## Updating
 
-1. Change the WebClients commit in `me.proton.Authenticator.yml`.
+The external data checker opens a PR with the new `tag` and `commit`, and the workflow regenerates the sources on it. To do it by hand:
+
+1. Change the WebClients `tag` and `commit` in `me.proton.Authenticator.yml`. If upstream bumped `packageManager`, also update both `@pnpm/exe` archives.
 2. Regenerate the sources:
 
    ```
-   tools/update-sources.sh <commit>
+   tools/update-sources.sh proton-authenticator@<version>
    ```
 
 3. Build and test locally before opening a PR:

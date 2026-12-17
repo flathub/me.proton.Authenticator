@@ -3,7 +3,7 @@ runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.node24
+  - org.freedesktop.Sdk.Extension.node26
   - org.freedesktop.Sdk.Extension.rust-stable
 command: proton-authenticator
 finish-args:
@@ -17,14 +17,12 @@ modules:
   - name: proton-authenticator
     buildsystem: simple
     build-options:
-      append-path: /usr/lib/sdk/node24/bin:/usr/lib/sdk/rust-stable/bin
+      append-path: /run/build/proton-authenticator/pnpm-exe:/usr/lib/sdk/node26/bin:/usr/lib/sdk/rust-stable/bin
       env:
+        HOME: /run/build/proton-authenticator
         XDG_CACHE_HOME: /run/build/proton-authenticator/flatpak-node/cache
-        YARN_GLOBAL_FOLDER: /run/build/proton-authenticator/flatpak-node/yarn-berry
-        YARN_ENABLE_GLOBAL_CACHE: '0'
-        YARN_ENABLE_NETWORK: '0'
-        YARN_ENABLE_TELEMETRY: '0'
-        YARN_ENABLE_IMMUTABLE_INSTALLS: '0'
+        npm_config_nodedir: /usr/lib/sdk/node26
+        pnpm_config_pm_on_fail: ignore
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         SENTRYCLI_SKIP_DOWNLOAD: '1'
         NODE_OPTIONS: --max-old-space-size=6144
@@ -33,18 +31,9 @@ modules:
         # Updates are handled by Flatpak, disable the built-in AppImage updater
         TAURI_CONFIG: '{"plugins":{"updater":{"endpoints":[]}}}'
     build-commands:
-      # Private Proton packages aren't needed by the authenticator and can't be
-      # fetched, drop them from the lockfile and yarn config
-      - python3 strip-private-registry-lockfile.py yarn.lock yarn.lock.public
-      - mv yarn.lock.public yarn.lock
-      - python3 clean-yarnrc.py
-      - |
-        set -e
-        yarn() { node .yarn/releases/yarn-*.cjs "$@"; }
-        yarn plugin import ./flatpak-node/flatpak-yarn.js
-        yarn convertToZip unused
-        yarn workspaces focus proton-authenticator
-        yarn workspace proton-authenticator build:web
+      - pnpm install --offline --frozen-lockfile --trust-lockfile --ignore-scripts
+        --filter proton-authenticator...
+      - pnpm --filter proton-authenticator run build:web
       # tauri-build embeds applications/authenticator/dist into the binary
       - cargo build --release --features tauri/custom-protocol --manifest-path
         applications/authenticator/src-tauri/Cargo.toml
@@ -66,7 +55,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
-        commit: 166034d71798486babaecd180cca09da0457ceb3
+        tag: proton-authenticator@1.1.7
+        commit: d758a34e475642d63dfc79fb58d8d738c483f670
         x-checker-data:
           type: json
           url: https://proton.me/download/authenticator/linux/version.json
@@ -76,18 +66,21 @@ modules:
           tag-query: '"proton-authenticator@" + (.Releases | map(select(.CategoryName ==
             "Stable")) | .[0].Version)'
 
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
+        sha256: d87a4f26827e8fb8e7f3f32ce67817980b0881ae716ccc94820e65ed7c46669b
+        dest: pnpm-exe
+        only-arches: [x86_64]
+
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
+        sha256: 5af93b74d5cfbb4c8ce24de398f3bff6b24471322a547a9c2ad8380108c6e914
+        dest: pnpm-exe
+        only-arches: [aarch64]
+
       - node-sources.json
 
       - cargo-sources.json
 
       - type: patch
         path: metainfo-screenshots.patch
-
-      - type: patch
-        path: import-filter-name.patch
-
-      - type: file
-        path: tools/strip-private-registry-lockfile.py
-
-      - type: file
-        path: tools/clean-yarnrc.py
