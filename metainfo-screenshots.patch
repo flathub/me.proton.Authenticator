@@ -1,6 +1,8 @@
+diff --git a/applications/authenticator/me.proton.Authenticator.metainfo.xml b/applications/authenticator/me.proton.Authenticator.metainfo.xml
+index d74cd8c3..35a00648 100644
 --- a/applications/authenticator/me.proton.Authenticator.metainfo.xml
 +++ b/applications/authenticator/me.proton.Authenticator.metainfo.xml
-@@ -37,6 +37,13 @@
+@@ -37,8 +37,15 @@
  
    <launchable type="desktop-id">me.proton.Authenticator.desktop</launchable>
  
@@ -12,5 +14,8 @@
 +  </screenshots>
 +
    <branding>
-     <color type="primary" scheme_preference="light">#F1EEFF</color>
+-    <color type="primary" scheme_preference="light">#6D4AFF</color>
++    <color type="primary" scheme_preference="light">#F1EEFF</color>
      <color type="primary" scheme_preference="dark">#3B24CC</color>
+   </branding>
+ 

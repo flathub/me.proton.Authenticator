@@ -54,17 +54,11 @@ jobs:
             echo "needed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up Node
-        if: steps.need-regen.outputs.needed == 'true'
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
       - name: Install generators
         if: steps.need-regen.outputs.needed == 'true'
         run: |
-          pip install --quiet aiohttp==3.13.5 tomlkit==0.15.0 \
-            'flatpak_node_generator @ git+https://github.com/flatpak/flatpak-builder-tools@41c20aa10819cdb2a4f3ca171758a96d1955c018#subdirectory=node'
+          pip install --quiet aiohttp==3.13.5 tomlkit==0.15.0 pyyaml==6.0.3 \
+            'flatpak_node_generator @ git+https://github.com/flatpak/flatpak-builder-tools@9d86d336a39b9af38b86f114b6ce5820fe260f91#subdirectory=node'
           mkdir -p _tools
           wget -q -O _tools/flatpak-cargo-generator.py \
             https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/f03a673abe6ce189cea1c2857e2b44af2dd79d1f/cargo/flatpak-cargo-generator.py
