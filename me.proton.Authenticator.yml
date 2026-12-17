@@ -56,7 +56,7 @@ modules:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
         tag: proton-authenticator@1.1.7
-        commit: d758a34e475642d63dfc79fb58d8d738c483f670
+        commit: 6ace1886a2e8f1e051d8b9c860c480273a26cf1a
         x-checker-data:
           type: json
           url: https://proton.me/download/authenticator/linux/version.json
